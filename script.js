@@ -1,110 +1,97 @@
-const noBtn = document.getElementById("no");
-const yesBtn = document.getElementById("yes");
-const success = document.getElementById("success");
-const music = document.getElementById("music");
-const musicBtn = document.getElementById("musicBtn");
+document.addEventListener("DOMContentLoaded", function () {
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const success = document.getElementById("success");
+  const music = document.getElementById("music");
+  const musicBtn = document.getElementById("musicBtn");
 
-let noMoving = false;
+  function moveNo() {
+    const w = noBtn.offsetWidth;
+    const h = noBtn.offsetHeight;
+    const margin = 12;
 
-function moveNo() {
-  if (noMoving) return;
-  noMoving = true;
+    const maxX = Math.max(margin, window.innerWidth - w - margin);
+    const maxY = Math.max(70, window.innerHeight - h - margin);
 
-  const rect = noBtn.getBoundingClientRect();
-  const margin = 12;
+    const x = margin + Math.random() * Math.max(1, maxX - margin);
+    const y = 55 + Math.random() * Math.max(1, maxY - 55);
 
-  const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
-  const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
-
-  // Evita deixar o botão exatamente onde estava.
-  let x, y;
-  do {
-    x = margin + Math.random() * Math.max(1, maxX - margin);
-    y = margin + Math.random() * Math.max(1, maxY - margin);
-  } while (
-    Math.abs(x - rect.left) < 90 &&
-    Math.abs(y - rect.top) < 70
-  );
-
-  noBtn.style.position = "fixed";
-  noBtn.style.left = `${x}px`;
-  noBtn.style.top = `${y}px`;
-  noBtn.style.zIndex = "9999";
-  noBtn.style.margin = "0";
-  noBtn.style.transform = `rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
-
-  setTimeout(() => {
-    noMoving = false;
-  }, 180);
-}
-
-// PC: basta aproximar o mouse.
-noBtn.addEventListener("pointerenter", (event) => {
-  if (event.pointerType === "mouse") moveNo();
-});
-
-// Celular/tablet: toca no botão e ele foge antes do clique.
-noBtn.addEventListener("pointerdown", (event) => {
-  event.preventDefault();
-  moveNo();
-});
-
-// Fallback para navegadores que usam touch events.
-noBtn.addEventListener("touchstart", (event) => {
-  event.preventDefault();
-  moveNo();
-}, { passive: false });
-
-// Se ainda assim houver clique, foge novamente.
-noBtn.addEventListener("click", (event) => {
-  event.preventDefault();
-  moveNo();
-});
-
-async function startMusic() {
-  if (!music) return false;
-
-  try {
-    music.currentTime = 0;
-    await music.play();
-    musicBtn.textContent = "🔊 Música ligada";
-    return true;
-  } catch (error) {
-    musicBtn.textContent = "🎵 Coloque o MP3 no site";
-    return false;
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.zIndex = "9999";
+    noBtn.style.transform =
+      "rotate(" + (Math.random() * 20 - 10) + "deg)";
   }
-}
 
-yesBtn.addEventListener("click", async () => {
-  success.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-  createHearts(40);
-  await startMusic();
-});
+  // Desktop: foge assim que o mouse chega perto.
+  noBtn.addEventListener("mouseenter", moveNo);
 
-musicBtn.addEventListener("click", async () => {
-  if (music.paused) {
-    await startMusic();
-  } else {
-    music.pause();
-    musicBtn.textContent = "🎵 Tocar música";
+  // Celular: foge no primeiro toque.
+  noBtn.addEventListener("touchstart", function (e) {
+    e.preventDefault();
+    moveNo();
+  }, { passive: false });
+
+  // Se ainda conseguir clicar, foge novamente.
+  noBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    moveNo();
+  });
+
+  yesBtn.addEventListener("click", function () {
+    success.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    createHearts(40);
+
+    // O navegador permite áudio iniciado por uma ação do usuário.
+    if (music) {
+      music.currentTime = 0;
+      music.play().then(function () {
+        if (musicBtn) musicBtn.textContent = "🔊 Música ligada";
+      }).catch(function () {
+        if (musicBtn) musicBtn.textContent = "🎵 Toque aqui para ouvir";
+      });
+    }
+  });
+
+  if (musicBtn) {
+    musicBtn.addEventListener("click", function () {
+      if (!music) return;
+
+      if (music.paused) {
+        music.play().then(function () {
+          musicBtn.textContent = "🔊 Música ligada";
+        }).catch(function () {
+          musicBtn.textContent = "⚠️ Não foi possível tocar";
+        });
+      } else {
+        music.pause();
+        musicBtn.textContent = "🎵 Tocar música";
+      }
+    });
   }
-});
 
-function createHearts(count = 10) {
-  const symbols = ["❤️", "💕", "💗", "💖", "💘"];
+  function createHearts(count) {
+    const symbols = ["❤️", "💕", "💗", "💖", "💘"];
 
-  for (let i = 0; i < count; i++) {
-    const heart = document.createElement("span");
-    heart.className = "heart";
-    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
-    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    for (let i = 0; i < count; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+      heart.style.fontSize =
+        (14 + Math.random() * 20) + "px";
 
-    document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 10000);
+      document.body.appendChild(heart);
+      setTimeout(function () { heart.remove(); }, 10000);
+    }
   }
-}
 
-setInterval(() => createHearts(1), 1400);
+  setInterval(function () {
+    createHearts(1);
+  }, 1400);
+});
