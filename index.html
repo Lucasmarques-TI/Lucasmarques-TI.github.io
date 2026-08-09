@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Para Maiara ❤️</title>
+  <meta name="theme-color" content="#ff4f81">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="card" id="card">
+    <div class="photo-wrap">
+      <img src="assets/foto.jpg" alt="Lucas e Maiara">
+    </div>
+
+    <p class="eyebrow">Uma pergunta muito importante...</p>
+    <h1>Maiara, aceita<br>namorar comigo? ❤️</h1>
+    <p class="sub">Prometo te fazer sorrir, cuidar de você e construir muitos momentos juntos.</p>
+
+    <div class="buttons" id="buttons">
+      <button class="yes" id="yes">SIM! ❤️</button>
+      <button class="no" id="no">Não 😳</button>
+    </div>
+
+    <p class="hint">Tenta clicar no “não”... 👀</p>
+  </main>
+
+  <section class="success hidden" id="success">
+    <div class="success-card">
+      <div class="big-heart">❤️</div>
+      <h2>EU SABIA! 🥰</h2>
+      <p>Agora está no meu nome, não tem mais volta.</p>
+      <strong>Te amo ❤️</strong>
+      <img src="assets/foto.jpg" alt="Lucas e Maiara">
+      <p class="small">— Lucas</p>
+    </div>
+  </section>
+
+  <!--
+    MÚSICA:
+    Por questões de direitos autorais, o arquivo da música não vem incluído.
+    Coloque um arquivo chamado "sonho-de-amor.mp3" nesta mesma pasta e o botão
+    abaixo tocará a música. Você pode usar uma cópia que tenha legalmente.
+  -->
+  <audio id="music" loop preload="auto">
+    <source src="sonho-de-amor.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music" id="musicBtn" aria-label="Tocar música">🎵 Tocar música</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
